@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYBOSO STUDIOS</title>
+    <link rel="icon" type="image/x-icon" href="HYBOSOSTUDIOS.png">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    gap: 10px;
+    background-color: #ffffff;
+    background-image: radial-gradient(circle at 50% 40%, rgba(0,0,0,0.03), rgba(255,255,255,0) 60%);
+    background-size: 200% 200%;
+    animation: bgPulse 8s ease-in-out infinite;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333333;
+    padding: 20px;
+    padding-bottom: 100px;
+}
+
+
+h1 {
+    font-size: clamp(1.5em, 6vw, 2.5em);
+    animation: slideInDown 0.8s ease-out, shimmer 4s ease-in-out 1s infinite;
+    font-weight: 300;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #333333 0%, #333333 40%, #888888 50%, #333333 60%, #333333 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding: 0 10px;
+}
+
+h3 {
+    font-size: clamp(0.85em, 3vw, 1.1em);
+    animation: fadeInUp 1s ease-out;
+    font-weight: 300;
+}
+
+h2 {
+    font-size: clamp(0.95em, 3.5vw, 1.4em);
+    animation: fadeInUp 1.2s ease-out;
+    font-weight: 300;
+    padding: 0 15px;
+}
+
+
+img {
+    max-width: 80vw;
+    height: auto;
+    border-radius: 12px;
+    animation: fadeInScale 1.5s ease-out, softGlow 3s ease-in-out 1.5s infinite;
+    transition: transform 0.3s ease-out;
+    cursor: pointer;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+a {
+    text-decoration: none;
+    color: black;
+    transition: all 0.3s ease;
+}
+
+
+a[href*="patreon"] {
+    display: inline-block;
+    animation: fadeInScale 1.5s ease-out;
+}
+
+    .social-links {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    animation: slideInLeft 1s ease-out 0.5s both;
+}
+
+@media (min-width: 480px) {
+    .social-links {
+        right: auto;
+        justify-content: flex-start;
+    }
+}
+
+.social-links h3 {
+    margin: 0;
+    display: inline-block;
+    vertical-align: middle;
+    animation: none;
+}
+
+.social-links a {
+    color: black;
+    text-decoration: none;
+    display: inline-block;
+    margin-left: 15px;
+    vertical-align: middle;
+    animation: fadeInLeft 1s ease-out 0.7s both;
+    position: relative;
+}
+
+.social-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background-color: black;
+    transition: width 0.3s ease;
+}
+
+.social-links a:hover::after {
+    width: 100%;
+}
+
+.social-links a:hover h3 {
+    transform: translateY(-2px);
+    transition: transform 0.3s ease;
+}
+
+.social-links a:active h3 {
+    transform: translateY(0px) scale(0.95);
+}
+
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+img:hover {
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+    0%, 100% {
+        background-position: 50% 50%;
+    }
+    50% {
+        background-position: 50% 60%;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% center;
+    }
+    100% {
+        background-position: -200% center;
+    }
+}
+
+@keyframes softGlow {
+    0%, 100% {
+        box-shadow: 0 0 0px rgba(0, 0, 0, 0);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+</style>
+</head>
+<body>
+    <h1><b>HYBOSO STUDIOS FUNDS</b></h1>
+    <h2><b>JOIN MY PATREON TO SUPPORT MY WORK AND MY MULTI BILLION DOLLAR COMPANY DREAM</b></h2>
+    <h2><b>CLICK ON THE PENGUIN TO SUPPORT MY WORKS</b></h2>
+
+    <a href="https://www.patreon.com/c/hyboso_studios/membership">
+        <img src="PNG8.png" width="350" height="355" alt="HYBOSO">
+    </a>
+    
+    <div class="social-links">
+        <a href="https://www.youtube.com/@HYBOSO"><h3>.YOUTUBE.</h3></a>
+        <a href="https://discord.gg/pjWPptXXW"><h3>.DISCORD.</h3></a>
+    </div>
+</body>
+</html>
